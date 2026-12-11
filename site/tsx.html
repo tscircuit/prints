@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f6" />
+    <title>ZA-048 TSX model · tscircuit prints</title>
+    <meta
+      name="description"
+      content="Explore a three-position printable bench stand for the ZeenKo ZA-048. Inspect the connected antenna, see how the parts fit, and download the print kit."
+    />
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./tsx-controls.js"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v11m-4-4 4 4 4-4M4.5 15.5V20h15v-4.5" />
+      </symbol>
+      <symbol id="cube" viewBox="0 0 24 24">
+        <path
+          d="m12 2.8 8.4 4.8v8.8L12 21.2l-8.4-4.8V7.6L12 2.8Zm-8.3 4.9 8.3 4.8 8.3-4.8M12 12.5v8.6"
+        />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <path d="M4.5 9V4.5H9m6 0h4.5V9m0 6v4.5H15m-6 0H4.5V15" />
+      </symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .6 6.3M4.2 4.5V10H10" /></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14" /></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="12" rx="10" ry="4.6" transform="rotate(-25 12 12)" />
+        <path
+          d="M14.6 5c-1.6-2.8-3.5-4-5-3.4C7 2.8 7.4 8.1 9.5 13.3s5.6 9 8.1 7.9c1.5-.6 1.7-2.8 1.4-5.4"
+        />
+      </symbol>
+      <symbol id="layers" viewBox="0 0 24 24">
+        <path d="m3.5 8 8.5-4.6L20.5 8 12 12.6 3.5 8Zm0 4 8.5 4.6 8.5-4.6m-17 4L12 20.6l8.5-4.6" />
+      </symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M4 4h7.5l1.2 1.4L14 4h6v15.2h-6.4L12.5 21l-1.3-1.8H4V4Z" />
+      </symbol>
+      <symbol id="v-icon" viewBox="0 0 32 32">
+        <path d="m5 24 7-2 10 3 5-2m-13.5 0v-9M15 5l13 8-13 6V5Z" />
+      </symbol>
+      <symbol id="h-icon" viewBox="0 0 32 32">
+        <path d="m5 24 7-2 10 3 5-2m-13.5 0v-8.6m-7-4 9.5-3L29 15l-13 .2-9.5-4.8Z" />
+      </symbol>
+      <symbol id="n-icon" viewBox="0 0 32 32">
+        <path d="m4.5 25 7.5-2.5L23 26l5-2M15 22.8v-3M9 19l5-14.2 8.5 15.8L9 19Z" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" /></symbol>
+    </svg>
+    <header class="topbar">
+      <div class="top-inner">
+        <a class="wordmark" href="./#vertical" aria-label="Fixture Viewer home"
+          ><img src="./mark.svg" alt="" width="34" height="34" /><span>tscircuit prints</span></a
+        >
+        <nav class="mainnav" aria-label="Workspace">
+          <a id="nav-view" href="./#vertical"
+            ><svg><use href="#cube" /></svg>Assembly</a
+          ><a href="./tsx.html" aria-current="page">TSX model</a
+          ><a id="nav-guide" href="./#guide"
+            ><svg><use href="#book" /></svg>Build guide</a
+          >
+        </nav>
+        <a class="download" href="./files/za-048-print-kit.zip" download
+          ><svg><use href="#download" /></svg
+          ><span>Download <span class="hide-small">print </span>kit</span></a
+        >
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="hero">
+        <div class="eyebrow"><span class="orange-line"></span>ZeenKo ZA-048</div>
+        <h1>TSX model</h1>
+        <p>Inspect the assembled stand or a printable part directly from the JSCAD TSX source.</p>
+      </div>
+      <section class="workbench native-bench" aria-label="TSX model viewer">
+        <div class="viewport native-viewport">
+          <iframe title="Interactive TSX geometry" id="native-frame"></iframe>
+        </div>
+        <aside class="controls native-controls">
+          <h2>Model</h2>
+          <label for="part">Object</label
+          ><select id="part">
+            <option value="assembly">Complete stand</option>
+            <option value="base">Base</option>
+            <option value="mast">Mast</option>
+            <option value="carrier">PCB carrier</option>
+            <option value="clamp">Upper clamp jaw</option>
+            <option value="pin">Locking pin</option>
+            <option value="socket_sample">Socket fit sample</option>
+          </select>
+          <div id="pose-controls">
+            <label for="pose">Mount position</label
+            ><select id="pose">
+              <option value="vertical">Vertical</option>
+              <option value="horizontal">Horizontal</option>
+              <option value="upright">Nose-up</option>
+            </select>
+          </div>
+          <div class="display">
+            <h2>Display</h2>
+            <button class="switch-row" id="wire" role="switch" aria-checked="false">
+              <span>Wireframe</span><i></i>
+            </button>
+            <button id="camera-home" class="native-action" type="button">
+              <svg><use href="#reset" /></svg>Reset camera
+            </button>
+          </div>
+          <div class="native-dim">
+            <small>Model dimensions · X × Y × Z</small
+            ><strong id="dimensions" aria-live="polite">Loading…</strong>
+          </div>
+          <div class="native-links">
+            <a
+              class="back-to-view"
+              href="https://github.com/tscircuit/prints/blob/main/lab-equipment/za-048-antenna-stand/za-048-stand.jscad.tsx"
+              >View TSX source</a
+            >
+            <a id="part-file" class="back-to-view" href="./files/za-048-print-kit.zip" download
+              >Download print kit</a
+            >
+          </div>
+        </aside>
+      </section>
+      <div class="scene-notes">
+        <span class="orbit-hint">Drag to orbit · Scroll or pinch to zoom</span
+        ><a class="back-to-view" href="./#vertical">Inspect the cable and hardware</a>
+      </div>
+    </main>
+  </body>
+</html>
