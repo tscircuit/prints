@@ -1,0 +1,24 @@
+{
+  "model": "ZeenKo ZA-048",
+  "units": "mm",
+  "coordinate_frame": "Origin at the rear straight-edge midpoint, on the board midplane. +X is boresight toward the narrow nose, +Y toward the printed branding, +Z out of the connector face. GLB is in this same CAD millimetre frame.",
+  "overall": {"width_y": 270, "length_x": 230, "basis": "Retailer dimensional listing and manufacturer product leaflet."},
+  "thickness": {"nominal": 0.8, "basis": "Reported by the AURSINC-branded ZA-048 manual. Confirm on the physical unit."},
+  "outline_xy_mm": [[0,-123.4],[11.7,-135],[54.9,-135],[230,-8.4],[230,8.4],[54.9,135],[11.7,135],[0,123.4]],
+  "holes": [
+    {"label": "Rear mounting hole", "xy": [11.4,0], "diameter": 7.2},
+    {"label": "Small peripheral hole", "xy": [4.9,119.7], "diameter": 2.2},
+    {"label": "Small peripheral hole", "xy": [4.3,-88.1], "diameter": 2.2},
+    {"label": "Small peripheral hole", "xy": [182.3,-37.1], "diameter": 2.2}
+  ],
+  "slots": [{"xy": [6.7,-43.2], "length_y": 10.7, "width_x": 3.2},{"xy": [6.7,43.2], "length_y": 10.7, "width_x": 3.2}],
+  "sma": {"type": "Right-angle PCB-mounted female SMA", "mating_face_xyz": [214,0,5.5], "outward_unit_vector": [-1,0,0], "basis": "Position and direction from a photograph of the bare board. Mating-axis height is an engineering estimate. Approximate cosmetic connector model."},
+  "sources": [
+    {"purpose":"Dimensions and product leaflet", "url":"https://www.rcscomponents.kiev.ua/datasheets/ZA-048-info.pdf"},
+    {"purpose":"Width and depth explicitly identified", "url":"https://www.satshop.fi/en/za-048-400-8000-mhz-directional-antenna-for-tinysa.html"},
+    {"purpose":"Isolated bare-board product photo used to estimate outline, holes and connector location", "url":"https://ae01.alicdn.com/kf/S61afdeb7f9c44ebeb37bfe54f53d0282X.jpg"},
+    {"purpose":"Product imagery showing the original clamp and board surface", "url":"https://manuals.plus/ae/1005008351272535"},
+    {"purpose":"Reported PCB thickness", "url":"https://manuals.plus/asin/B0DSW2RP6M"}
+  ],
+  "reference_limits": "Outline details and mounting features come from rectifying a product photo to the published outer dimensions. Local positions and diameters are estimates. Surface artwork is illustrative. No physical sample was measured."
+}

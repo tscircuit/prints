@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZA-048 TSX model canvas</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body,
+      #scene {
+        height: 100%;
+        width: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #101613;
+      }
+      #scene > div {
+        min-height: 0 !important;
+        height: 100%;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      #status {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        color: #e2e8e2;
+        background: #131d18;
+        font: 14px system-ui;
+      }
+      #status[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="scene"></div>
+    <div id="status" role="status">Loading TSX viewer…</div>
+    <script type="module" src="./native.js"></script>
+  </body>
+</html>

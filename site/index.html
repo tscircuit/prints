@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f6" />
+    <title>ZA-048 Antenna Bench Stand · Fixture Viewer</title>
+    <meta
+      name="description"
+      content="Explore a three-position printable bench stand for the ZeenKo ZA-048. Inspect the connected antenna, see how the parts fit, and download the print kit."
+    />
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v11m-4-4 4 4 4-4M4.5 15.5V20h15v-4.5" />
+      </symbol>
+      <symbol id="cube" viewBox="0 0 24 24">
+        <path
+          d="m12 2.8 8.4 4.8v8.8L12 21.2l-8.4-4.8V7.6L12 2.8Zm-8.3 4.9 8.3 4.8 8.3-4.8M12 12.5v8.6"
+        />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <path d="M4.5 9V4.5H9m6 0h4.5V9m0 6v4.5H15m-6 0H4.5V15" />
+      </symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .6 6.3M4.2 4.5V10H10" /></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14" /></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="12" rx="10" ry="4.6" transform="rotate(-25 12 12)" />
+        <path
+          d="M14.6 5c-1.6-2.8-3.5-4-5-3.4C7 2.8 7.4 8.1 9.5 13.3s5.6 9 8.1 7.9c1.5-.6 1.7-2.8 1.4-5.4"
+        />
+      </symbol>
+      <symbol id="layers" viewBox="0 0 24 24">
+        <path d="m3.5 8 8.5-4.6L20.5 8 12 12.6 3.5 8Zm0 4 8.5 4.6 8.5-4.6m-17 4L12 20.6l8.5-4.6" />
+      </symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M4 4h7.5l1.2 1.4L14 4h6v15.2h-6.4L12.5 21l-1.3-1.8H4V4Z" />
+      </symbol>
+      <symbol id="v-icon" viewBox="0 0 32 32">
+        <path d="m5 24 7-2 10 3 5-2m-13.5 0v-9M15 5l13 8-13 6V5Z" />
+      </symbol>
+      <symbol id="h-icon" viewBox="0 0 32 32">
+        <path d="m5 24 7-2 10 3 5-2m-13.5 0v-8.6m-7-4 9.5-3L29 15l-13 .2-9.5-4.8Z" />
+      </symbol>
+      <symbol id="n-icon" viewBox="0 0 32 32">
+        <path d="m4.5 25 7.5-2.5L23 26l5-2M15 22.8v-3M9 19l5-14.2 8.5 15.8L9 19Z" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" /></symbol>
+    </svg>
+    <header class="topbar">
+      <div class="top-inner">
+        <a class="wordmark" href="#vertical" aria-label="Fixture Viewer home"
+          ><img src="./mark.svg" alt="" width="34" height="34" /><span>tscircuit prints</span></a
+        >
+        <nav class="mainnav" aria-label="Workspace">
+          <a id="nav-view" href="#vertical" aria-current="page"
+            ><svg><use href="#cube" /></svg>Assembly</a
+          ><a id="nav-tsx" href="./tsx.html">TSX model</a
+          ><a id="nav-guide" href="#guide"
+            ><svg><use href="#book" /></svg>Build guide</a
+          >
+        </nav>
+        <a class="download" href="./files/za-048-print-kit.zip" download
+          ><svg><use href="#download" /></svg
+          ><span>Download <span class="hide-small">print </span>kit</span></a
+        >
+      </div>
+    </header>
+    <main class="page">
+      <div class="hero">
+        <div class="eyebrow"><span class="orange-line"></span>ZeenKo ZA-048</div>
+        <h1 id="page-title">Antenna bench stand</h1>
+        <p id="page-intro">
+          Explore three mounting positions for the log-periodic PCB antenna with its SMA cable connected.
+        </p>
+      </div>
+      <section id="viewer-page" aria-label="Interactive assembly">
+        <div class="workbench" id="workbench">
+          <div class="viewport">
+            <div
+              class="stage"
+              id="stage"
+              aria-label="Interactive 3D model of the antenna stand"
+              tabindex="0"
+            >
+              <div id="loading" class="loading" role="status">Loading assembly…</div>
+            </div>
+            <div class="viewport-top">
+              <span class="view-label"
+                ><svg><use href="#cube" /></svg><span id="view-label">Assembled view</span></span
+              ><button
+                class="square"
+                type="button"
+                id="expand-btn"
+                aria-label="Expand viewer"
+                title="Expand viewer"
+              >
+                <svg><use href="#expand" /></svg>
+              </button>
+            </div>
+            <div class="viewport-bottom">
+              <canvas id="axes" width="120" height="104" aria-label="Model axes"></canvas>
+              <div class="camera-tools">
+                <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">
+                  <svg><use href="#minus" /></svg></button
+                ><button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">
+                  <svg><use href="#plus" /></svg></button
+                ><span></span
+                ><button id="reset-view" type="button" aria-label="Reset camera" title="Reset camera">
+                  <svg><use href="#reset" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <aside class="controls" aria-label="Viewer controls">
+            <h2>Mount position</h2>
+            <div class="mount-choices" role="group" aria-label="Mount position">
+              <button class="mount selected" type="button" data-mode="vertical" aria-pressed="true">
+                <span class="mode-icon"
+                  ><svg><use href="#v-icon" /></svg></span
+                ><span class="mode-text"
+                  ><strong>Vertical</strong><small>PCB on edge, nose forward</small></span
+                ><i></i>
+              </button>
+              <button class="mount" type="button" data-mode="horizontal" aria-pressed="false">
+                <span class="mode-icon"
+                  ><svg><use href="#h-icon" /></svg></span
+                ><span class="mode-text"
+                  ><strong>Horizontal</strong><small>PCB flat, nose forward</small></span
+                ><i></i>
+              </button>
+              <button class="mount" type="button" data-mode="upright" aria-pressed="false">
+                <span class="mode-icon"
+                  ><svg><use href="#n-icon" /></svg></span
+                ><span class="mode-text"
+                  ><strong>Nose-up</strong><small>Carrier docked in the base</small></span
+                ><i></i>
+              </button>
+            </div>
+            <div class="display">
+              <h2>Display</h2>
+              <button class="switch-row" id="board-switch" role="switch" aria-checked="true">
+                <span>Show antenna</span><i></i>
+              </button>
+              <button class="switch-row" id="cable-switch" role="switch" aria-checked="true">
+                <span>Show coax cable</span><i></i>
+              </button>
+              <button class="switch-row" id="explode-switch" role="switch" aria-checked="false">
+                <span>Explode assembly</span><i></i>
+              </button>
+            </div>
+            <p class="pose-detail">
+              <span id="pose-value">27 <em>mm</em></span
+              ><span id="pose-note">Lowest PCB edge above bench</span>
+            </p>
+          </aside>
+        </div>
+        <div class="scene-notes">
+          <div class="legend">
+            <span><i class="dot-orange"></i>Printed stand</span
+            ><span><i class="dot-graphite"></i>Antenna PCB</span>
+          </div>
+          <div class="orbit-hint">
+            <svg><use href="#orbit" /></svg
+            ><span class="mouse-hint">Drag to orbit<span class="middot">·</span>Scroll to zoom</span
+            ><span class="touch-hint">Drag to orbit<span class="middot">·</span>Pinch to zoom</span>
+          </div>
+        </div>
+        <div class="specstrip">
+          <div>
+            <span>Base footprint</span><strong>217 × 154 <small>mm</small></strong>
+          </div>
+          <div>
+            <span>Antenna envelope</span><strong>270 × 230 <small>mm</small></strong>
+          </div>
+          <div>
+            <span>Print set</span><strong>7 <small>pieces</small></strong>
+          </div>
+          <div>
+            <span>Cable interface</span><strong>SMA <small>female on PCB</small></strong>
+          </div>
+        </div>
+      </section>
+      <section id="guide-page" aria-label="Print and assembly instructions" hidden>
+        <div class="guide-grid">
+          <div class="guide-copy">
+            <section>
+              <h2>Print the parts</h2>
+              <p>
+                The two-plate project is set up for a Bambu Lab P2S with a 0.6 mm nozzle and Generic
+                PETG. For another printer, use the individual STLs in their saved orientations.
+              </p>
+              <div class="guide-stats">
+                <div><small>Layer height</small><b>0.24 mm</b></div>
+                <div><small>Walls / infill</small><b>4 / 20% gyroid</b></div>
+                <div><small>Supports</small><b>Off</b></div>
+              </div>
+              <p>
+                Plate 1 holds the base. Plate 2 holds the mast, carrier, two identical clamp jaws and two
+                locking pins. Bambu Studio estimates 263 g and 6 h 47 min for both plates. The separate
+                socket sample lets you check the sliding fit against a printed carrier before printing
+                the base and mast.
+              </p>
+            </section>
+            <section>
+              <h2>Assemble the carrier</h2>
+              <figure class="guide-diagram">
+                <img
+                  loading="lazy"
+                  src="./assets/carrier-pads.png"
+                  width="1160"
+                  height="570"
+                  alt="Top view of the carrier showing rear-edge seating and the four lower foam pad positions"
+                />
+              </figure>
+              <ol>
+                <li>
+                  Remove the supplied tripod and clamp if fitted. Put one M4 hex nut into each underside
+                  pocket on the printed carrier.
+                </li>
+                <li>
+                  Stick 1 mm soft foam to each fork under the rear clamp and near the end of the fork.
+                  Add a matching pad to the underside of each jaw tip. Keep the printed rear stops clear.
+                </li>
+                <li>
+                  Place the jaws over the nuts, with their short heels toward the square stem. Start two
+                  M4 × 20 mm nylon pan-head screws. Slide the broad rear edge of the PCB between the pads
+                  until it meets both stops. The SMA side faces the screw heads.
+                </li>
+                <li>
+                  Tighten the screws evenly by hand until the board stays put. Back off if the laminate
+                  bows. Hold the carrier and check the grip before lifting it onto the mast.
+                </li>
+              </ol>
+            </section>
+            <section>
+              <h2>Set the position</h2>
+              <figure class="guide-diagram">
+                <img
+                  loading="lazy"
+                  src="./assets/mount-positions.webp"
+                  width="1488"
+                  height="568"
+                  alt="The carrier in vertical, horizontal and nose-up positions with coax connected"
+                />
+              </figure>
+              <dl>
+                <dt>Vertical or horizontal</dt>
+                <dd>
+                  Seat the mast in the base with the beveled socket opening toward the two long feet.
+                  Insert a locking pin from the side of the base. Slide the carrier fully into the top
+                  socket with the nose over the long feet, then drop the second pin through the top. To
+                  change polarization, support the antenna, pull the top pin, withdraw the stem, roll it
+                  a quarter-turn and reinsert it.
+                </dd>
+                <dt>Nose-up</dt>
+                <dd>
+                  Remove the mast. Lower the carrier stem into the same base socket with the antenna nose
+                  up. Insert one pin through the side of the base. Leave slack at the connector while
+                  changing position.
+                </dd>
+                <dt>Plugged-in use</dt>
+                <dd>
+                  Mate a straight SMA male coax plug to the rear-facing jack at the narrow nose. Route a
+                  loose loop clear of the carrier and mast. A soft strap through either rear foot can
+                  secure a longer cable. Support the instrument separately on the bench.
+                </dd>
+              </dl>
+            </section>
+            <section>
+              <h2>Fit and verification</h2>
+              <p>
+                The board model uses a published 270 × 230 mm envelope and a reported 0.8 mm laminate.
+                The connector housing and outline details were estimated from product photographs. The
+                jaws use the rear edge and have no fixed hole-spacing requirement.
+              </p>
+              <p>
+                CAD checks found a clear path for the modeled plug and cable in all three positions. Both
+                print plates sliced successfully. Physical fit, tipping under cable pull and RF
+                performance still need a bench test.
+              </p>
+              <p class="source-links">
+                <a
+                  href="https://www.satshop.fi/en/za-048-400-8000-mhz-directional-antenna-for-tinysa.html"
+                  >Antenna dimensions</a
+                ><a href="https://manuals.plus/asin/B0DSW2RP6M">PCB thickness</a
+                ><a href="https://www.rcscomponents.kiev.ua/datasheets/ZA-048-info.pdf"
+                  >ZA-048 leaflet</a
+                >
+              </p>
+            </section>
+          </div>
+          <aside class="guide-aside">
+            <h2>Build files</h2>
+            <a class="file-link" href="./files/za-048-print-kit.zip" download
+              ><strong>Complete print kit</strong><small>ZIP · TSX, STLs, print project and guide</small
+              ><svg><use href="#download" /></svg
+            ></a>
+            <a class="file-link" href="./files/za-048-p2s-petg.3mf" download
+              ><strong>Bambu Studio project</strong><small>3MF · two prearranged plates</small
+              ><svg><use href="#download" /></svg
+            ></a>
+            <a class="file-link" href="./files/socket_sample.stl" download
+              ><strong>Socket fit sample</strong><small>STL · optional test piece</small
+              ><svg><use href="#download" /></svg
+            ></a>
+            <a
+              class="file-link"
+              href="https://github.com/tscircuit/prints/blob/main/lab-equipment/za-048-antenna-stand/za-048-stand.jscad.tsx"
+              ><strong>Editable TSX model</strong><small>JSCAD source on GitHub</small></a
+            >
+            <div class="hardware">
+              <h2>Hardware</h2>
+              <ul>
+                <li>2 × M4 × 20 mm nylon screws</li>
+                <li>2 × M4 nylon hex nuts</li>
+                <li>1 mm adhesive soft foam</li>
+                <li>Optional 6–10 mm soft cable strap</li>
+              </ul>
+            </div>
+            <a href="#vertical" class="back-to-view"
+              ><svg><use href="#cube" /></svg>Open the 3D viewer</a
+            >
+          </aside>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
