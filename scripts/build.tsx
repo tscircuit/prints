@@ -9,6 +9,8 @@ const assets = path.join(dist, "assets")
 await mkdir(assets, { recursive: true })
 
 await exportPrintKit(path.join(dist, "files"))
+const sourceName = "za-048-stand.jscad.tsx"
+await copyFile(path.join(modelDir, sourceName), path.join(dist, "files", sourceName))
 for (const name of ["index.html", "tsx.html", "native.html", "style.css", "mark.svg"]) {
   await copyFile(path.join(root, "site", name), path.join(dist, name))
 }

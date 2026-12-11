@@ -413,6 +413,7 @@ function route() {
   el("guide-page").hidden = !state.guide
   el("viewer-page").hidden = state.guide
   el("nav-view").href = "#" + state.mode
+  el("nav-tsx").href = "./tsx.html?pose=" + state.mode
   el("nav-view").toggleAttribute("aria-current", !state.guide)
   el("nav-guide").toggleAttribute("aria-current", state.guide)
   ;(state.guide ? el("nav-guide") : el("nav-view")).setAttribute("aria-current", "page")

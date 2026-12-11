@@ -12,6 +12,7 @@ let wireframe = query.get("wire") === "1"
 function update() {
   const assembly = part.value === "assembly"
   const params = new URLSearchParams({ part: part.value })
+  byId("nav-view").href = byId("hardware-view").href = "./#" + pose.value
   if (assembly) params.set("pose", pose.value)
   if (wireframe) params.set("wire", "1")
   history.replaceState(null, "", "?" + params)
